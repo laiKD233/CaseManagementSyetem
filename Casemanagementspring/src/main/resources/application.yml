@@ -1,0 +1,30 @@
+server:
+  port: 9090 #默认是8080，TOmcat默认端口号
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/casemanagement?useSSL=false
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  mybatis:
+    mapper-locations: classpath:mapper/*.xml  # 指定 MyBatis 映射文件的位置是resources/mapper目录下的所有xml文件
+    configuration:
+      map-underscore-to-camel-case: true  # 开启驼峰映射（数据库下划线自动转实体类驼峰）
+
+  jackson:
+    serialization:
+      fail-on-empty-beans: false  # 序列化空对象时不抛出异常
+
+#分页插件配置
+pagehelper:
+  #数据库类型
+  helper-dialect: mysql
+  #分页合理化参数
+  reasonable: true
+  #支持通过 Mapper接口参数来传递分页参数
+  support-methods-arguments: true
+  #统计总记录数的查询语句
+  #如何判断当前有多少页  总数/每页数=当前有多少页 {list:[], total:100}
+  params: count=countSql
